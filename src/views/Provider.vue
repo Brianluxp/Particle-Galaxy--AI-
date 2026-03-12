@@ -51,6 +51,7 @@
         </el-table>
         <!-- 新增/编辑弹窗 -->
         <AddProviderDialog ref="addProviderDialogRef" />
+        <TranscriptionIframeDialog ref="transcriptionIframeDialogRef"></TranscriptionIframeDialog>
     </div>
 </template>
 
@@ -60,7 +61,9 @@ import { Plus } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import type { TagProps } from 'element-plus'
 import AddProviderDialog from '@/components/AddProviderDialog.vue'
+import TranscriptionIframeDialog from '@/components/TranscriptionIframeDialog.vue'
 
+const transcriptionIframeDialogRef = ref<InstanceType<typeof TranscriptionIframeDialog> | null>(null)
 const addProviderDialogRef = ref<InstanceType<typeof AddProviderDialog> | null>(null)
 // 定义 Provider 的数据结构
 interface Provider {
@@ -170,7 +173,13 @@ const handleAdd = () => {
 
 // 测试
 const handleTest = (row: Provider) => {
-    ElMessage.success(`正在测试 ${row.name}，请稍后`)
+    // ElMessage.success(`正在测试 ${row.name}，请稍后`)
+    if (row.type === 'ASR') {
+        if (row.name === '自研ASR') {
+            transcriptionIframeDialogRef.value?.open();
+            return
+        }
+    }
 }
 
 // 切换启用/停用

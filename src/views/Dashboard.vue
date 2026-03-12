@@ -28,7 +28,7 @@
                     <div class="ability-card">
                         <div class="ability-header">
                             <div class="title-row">
-                                <h4>转写 Transcription</h4>
+                                <h4 @click="handleTranscriptionClick()">转写 Transcription</h4>
                                 <div class="action-buttons">
                                     <el-icon color="#bbb">
                                         <Operation />
@@ -189,18 +189,21 @@
             </el-row>
         </div>
         <TranslationConfigDialog ref="translationConfigDialogRef"></TranslationConfigDialog>
+        <TranscriptionIframeDialog ref="transcriptionIframeDialogRef"></TranscriptionIframeDialog>
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import TranslationConfigDialog from '@/components/TranslationConfigDialog.vue'
+import TranscriptionIframeDialog from '@/components/TranscriptionIframeDialog.vue'
 
 // 选择器数据
 const selectedEnterprise = ref('')
 const selectedApp = ref('')
 // 创建对子组件的引用
 const translationConfigDialogRef = ref<InstanceType<typeof TranslationConfigDialog> | null>(null)
+const transcriptionIframeDialogRef = ref<InstanceType<typeof TranscriptionIframeDialog> | null>(null)
 
 // 能力启用状态
 const abilityEnabled = reactive({
@@ -222,6 +225,18 @@ const languageRules = ref([
 // 方法
 const editAbility = () => {
     translationConfigDialogRef.value?.open()
+}
+
+// 处理转写按钮点击
+const handleTranscriptionClick = () => {
+    // 转写按钮被点击，这里可以添加逻辑
+}
+
+// 处理Provider点击
+const handleProviderClick = (providerName: string) => {
+    if (providerName === 'Microsoft Speech') {
+        transcriptionIframeDialogRef.value?.open()
+    }
 }
 </script>
 
